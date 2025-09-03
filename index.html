@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pure Math Speedrun Calendar</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    /* Global styles */
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+      margin: 0;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h1, h2, h3 {
+      color: #1a237e;
+    }
+    /* Grid container for calendar cards */
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    /* Individual cards */
+    .card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    /* Sidebar styling */
+    .sidebar {
+      background: #e8eaf6;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    /* Table styles */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background: #3f51b5;
+      color: white;
+    }
+    /* Link styles */
+    a {
+      color: #303f9f;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    /* Footer styling */
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #555;
+    }
+    /* Sidebar header spacing */
+    aside.sidebar h3 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pure Math Speedrun Calendar (2 Years, 30&nbsp;min/day)</h1>
+  </header>
+
+  <!-- Philosophy section -->
+  <section id="philosophy">
+    <h2>The “Speedrun” Philosophy</h2>
+    <ul>
+      <li>Focus on deep understanding and problem solving over rote memorization.</li>
+      <li>Break big goals into small, consistent 30‑minute study sessions to build momentum.</li>
+      <li>Embrace active recall and spaced repetition to reinforce definitions, theorems and proof techniques.</li>
+      <li>Iteratively revisit concepts across modules—logic, analysis, algebra, topology—and build connections.</li>
+      <li>Use freely available resources and collaborative tools to make mathematics accessible and enjoyable.</li>
+    </ul>
+    <p>Think of this programme like learning chess: you start with the rules and simple tactics (logic and proofs), develop opening strategy (analysis and algebra) and eventually appreciate the full game’s beauty (topology and beyond). Short, regular practice sessions, analyzing your mistakes and playing through classical games correspond to reading proofs, solving problems and studying masterpieces.</p>
+  </section>
+
+  <!-- Principles section -->
+  <section id="principles">
+    <h2>Where the Principles Show Up</h2>
+    <ul>
+      <li><strong>Consistency:</strong> daily 30‑minute blocks accumulate to ~365&nbsp;hours over two years, enough to cover multiple undergraduate subjects.</li>
+      <li><strong>Integration:</strong> proofs learned in logic recur in analysis; group theory methods reappear in topology; formalization ties everything together.</li>
+      <li><strong>Iteration:</strong> each module includes checkpoints and a second pass to revisit weak spots and integrate knowledge.</li>
+      <li><strong>Resourcefulness:</strong> lean on open textbooks, video lectures, problem repositories and proof assistants to learn efficiently.</li>
+      <li><strong>Reflection:</strong> maintain a proof journal and spaced‑repetition decks; review notes weekly and consolidate understanding.</li>
+    </ul>
+  </section>
+
+  <!-- Toolbox section -->
+  <section id="toolbox">
+    <h2>Toolbox for Speedrunning Pure Math</h2>
+
+    <h3>A. Free Courses and Lectures</h3>
+    <p>
+      • <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/" target="_blank">MIT 6.042J – Mathematics for Computer Science (OCW)</a>: covers logic, induction, sets, relations and discrete mathematics【979820712781334†L128-L143】.<br>
+      • <a href="https://openlogicproject.org/" target="_blank">Open Logic Project</a>: an open‑source, collaborative logic text aimed at teaching formal logic【463863587054915†L17-L24】.<br>
+      • <a href="https://forallx.openlogicproject.org/" target="_blank"><em>forall&nbsp;x</em></a>: a free textbook on formal logic covering propositional and predicate logic with exercises【350359388954288†L6-L13】.<br>
+      • <a href="https://www.topologywithouttears.net/" target="_blank">Topology Without Tears</a>: Sidney Morris’s free point‑set topology book with accompanying videos on writing proofs【78640215473254†L26-L31】.<br>
+      • <a href="https://open.umn.edu/opentextbooks/textbooks/abstract-algebra-theory-and-applications" target="_blank">Judson’s “Abstract Algebra: Theory and Applications”</a>: covers groups, rings and fields and follows the Groups→Rings→Fields structure【709932558649415†L141-L159】.<br>
+      • <a href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-real-analysis" target="_blank">Trench’s “Introduction to Real Analysis”</a>: a comprehensive text covering the standard topics of an upper‑division real analysis course【888362485058043†L122-L134】.<br>
+      • <a href="http://localhost:8451/https://people.math.sc.edu/girardi/m5545/TBB-AllChapters-Landscape.pdf" target="_blank">Thomson–Bruckner’s “Elementary Real Analysis”</a>: a hypertexted PDF with chapters on sequences, limits, series and more【466706764300263†L14-L23】.<br>
+      • <a href="http://localhost:8451/https://pi.math.cornell.edu/%7Ehatcher/AT/AT.pdf" target="_blank">Hatcher’s “Algebraic Topology”</a>: a readable introduction to algebraic topology covering fundamental groups, homology and cohomology【320572438596162†L115-L120】.
+    </p>
+
+    <h3>B. Practice &amp; Problem Sets</h3>
+    <p>
+      • Use problem sets from MIT 6.042J and 18.100B (Real Analysis) as primary exercises.<br>
+      • Supplement with exercises from Judson’s algebra text and Thomson–Bruckner’s analysis text.<br>
+      • Refer to <a href="https://proofwiki.org/wiki/Main_Page" target="_blank">ProofWiki</a>, an online compendium of mathematical proofs【868213375193018†L11-L14】, to see examples of proof techniques and check your solutions.<br>
+      • Explore the problem collections in <a href="https://forallx.openlogicproject.org/" target="_blank"><em>forall x</em></a> and in Topology Without Tears.
+    </p>
+
+    <h3>C. Spaced Repetition &amp; Notes</h3>
+    <p>
+      • <a href="https://apps.ankiweb.net/" target="_blank">Anki</a> is an open‑source flashcard programme that helps you spend more time on challenging material and less on what you already know【410384635186861†L9-L16】. Use it to create decks for definitions, theorems and examples.<br>
+      • Maintain a digital note‑taking system (e.g., Obsidian or plain markdown) to summarise proofs and insights; link notes by topic to aid review.<br>
+      • Review your cards daily and adjust intervals to keep recall high.
+    </p>
+
+    <h3>D. Computation &amp; Experimentation</h3>
+    <p>
+      • Use <a href="https://www.sagemath.org/" target="_blank">SageMath</a>, a free open‑source mathematics software system built on top of packages like NumPy, SymPy and GAP【732804588764618†L65-L71】, to experiment with groups, rings, sequences and topology.<br>
+      • Try <a href="https://www.sympy.org/" target="_blank">SymPy</a> for symbolic computations and <a href="https://sagecell.sagemath.org/" target="_blank">SageMathCell</a> for quick calculations in a web browser.<br>
+      • For numerical experiments (e.g., exploring limits or visualising sequences), use Python notebooks (Jupyter) hosted locally or via online platforms.
+    </p>
+
+    <h3>E. Community &amp; Discussion</h3>
+    <p>
+      • Engage with communities such as Math StackExchange, Art of Problem Solving and dedicated Discord or Zulip chats to ask questions and discuss problems.<br>
+      • Use the forum associated with Topology Without Tears and the Lean/Coq communities to seek feedback.<br>
+      • Join reading groups or local study circles when possible.
+    </p>
+
+    <h3>F. Proof Assistants &amp; Formalization</h3>
+    <p>
+      • Experiment with <a href="https://github.com/leanprover-community/NNG4" target="_blank">Lean’s Natural Number Game</a>, the Lean4 version of the classical Natural Number Game【532251854652733†L308-L313】. It offers interactive levels to learn theorem proving.<br>
+      • Explore <a href="https://softwarefoundations.cis.upenn.edu/" target="_blank">Software Foundations</a>, a series of machine‑checked textbooks where every detail is formalised as a proof script for the Coq proof assistant【562833239416415†L3-L9】.<br>
+      • Install Coq, Lean or Isabelle locally and try formalising some of your hand‑written proofs.
+    </p>
+
+    <h3>G. Video Lectures &amp; Tutorials</h3>
+    <p>
+      • Watch the lecture videos accompanying MIT courses (6.042J for logic/discrete maths; 18.100B for real analysis; 18.701 for algebra and 18.901 for topology).<br>
+      • Follow Sidney Morris’s proof‑writing videos linked from the Topology Without Tears site【78640215473254†L26-L31】.<br>
+      • Search YouTube for tutorials on using SageMath, Anki and Lean.
+    </p>
+
+    <h3>H. Classic Books (Non‑Free)</h3>
+    <p>
+      • <a href="https://www.amazon.com/How-Solve-Mathematical-Princeton-Science/dp/069111966X" target="_blank">G. Pólya – How to Solve It</a> (buy or borrow from library): a timeless guide on problem‑solving heuristics.<br>
+      • <a href="https://www.amazon.com/Principles-Mathematical-Analysis-Walter-Rudin/dp/007054235X" target="_blank">Walter Rudin – Principles of Mathematical Analysis</a>: the classic rigorous treatment of real analysis.<br>
+      • <a href="https://www.amazon.com/Algebra-Michael-Artin/dp/0132413779" target="_blank">Michael Artin – Algebra</a> and <a href="https://www.amazon.com/Linear-Algebra-Done-Right-Undergraduate/dp/3319110799" target="_blank">Sheldon Axler – Linear Algebra Done Right</a>.<br>
+      • <a href="https://www.amazon.com/Topology-James-Munkres/dp/0134689518" target="_blank">James Munkres – Topology</a> for an in‑depth study of point‑set topology.<br>
+      • <a href="https://www.amazon.com/Category-Theory-Context-Aurora-Riehl/dp/048680903X" target="_blank">Emily Riehl – Category Theory in Context</a> and <a href="https://www.amazon.com/Algebraic-Topology-Hatcher-Allen/dp/1108479637" target="_blank">Allen Hatcher – Algebraic Topology</a> for elective exploration.
+    </p>
+
+    <h3>Quick Selector</h3>
+    <table>
+      <tr>
+        <th>Domain</th>
+        <th>Free online first</th>
+        <th>Classic book(s)</th>
+      </tr>
+      <tr>
+        <td>Logic &amp; Proofs</td>
+        <td><a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/" target="_blank">MIT 6.042J</a>, <a href="https://forallx.openlogicproject.org/" target="_blank">forall x</a></td>
+        <td>Pólya’s <em>How to Solve It</em></td>
+      </tr>
+      <tr>
+        <td>Real Analysis</td>
+        <td><a href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-real-analysis" target="_blank">Trench – Intro to Real Analysis</a>, <a href="http://localhost:8451/https://people.math.sc.edu/girardi/m5545/TBB-AllChapters-Landscape.pdf" target="_blank">Elementary Real Analysis</a></td>
+        <td>Rudin – <em>Principles of Mathematical Analysis</em></td>
+      </tr>
+      <tr>
+        <td>Abstract Algebra</td>
+        <td><a href="https://open.umn.edu/opentextbooks/textbooks/abstract-algebra-theory-and-applications" target="_blank">Judson – Abstract Algebra</a></td>
+        <td>Artin – <em>Algebra</em>, Axler – <em>Linear Algebra Done Right</em></td>
+      </tr>
+      <tr>
+        <td>Topology</td>
+        <td><a href="https://www.topologywithouttears.net/" target="_blank">Topology Without Tears</a></td>
+        <td>Munkres – <em>Topology</em></td>
+      </tr>
+      <tr>
+        <td>Formalization</td>
+        <td><a href="https://github.com/leanprover-community/NNG4" target="_blank">Natural Number Game</a>, <a href="https://softwarefoundations.cis.upenn.edu/" target="_blank">Software Foundations</a></td>
+        <td>None (software manuals)</td>
+      </tr>
+      <tr>
+        <td>Elective</td>
+        <td>Choose based on interest: category theory, algebraic topology, probability</td>
+        <td>Riehl – <em>Category Theory in Context</em>, Hatcher – <em>Algebraic Topology</em></td>
+      </tr>
+    </table>
+
+    <h3 id="how-to-use">How to Use This to Speedrun</h3>
+    <ol>
+      <li><strong>Set a routine:</strong> Allocate a 30‑minute block every day. Treat it like an unmissable appointment.</li>
+      <li><strong>Follow the pathway:</strong> Move through modules in sequence. Don’t rush—each concept builds on previous ones.</li>
+      <li><strong>Engage actively:</strong> Watch or read from the recommended resources, then solve exercises and write your own proofs. Use the problem sets as checkpoints.</li>
+      <li><strong>Use tools:</strong> Record definitions and theorems in Anki decks, experiment with SageMath or SymPy, and explore proofs on ProofWiki. Formalize simple theorems in Lean or Coq to deepen understanding.</li>
+      <li><strong>Review and iterate:</strong> At the end of each module and during Months 22–23, revisit weak areas, refine notes and summarise what you’ve learned. Finish with an elective project that ties everything together.</li>
+    </ol>
+  </section>
+
+  <!-- Sidebar for time budgets and pacing -->
+  <aside class="sidebar">
+    <h3>TL;DR: Time Budget</h3>
+    <ul>
+      <li>Total time: ~365&nbsp;hours over 24&nbsp;months.</li>
+      <li>Daily commitment: 30&nbsp;minutes (3.5&nbsp;hours/week).</li>
+      <li>Modules: Proof/Logic (12&nbsp;weeks), Real Analysis I (24&nbsp;weeks), Abstract Algebra I (24&nbsp;weeks), Topology I (16&nbsp;weeks), Formalization (8&nbsp;weeks), Review (8&nbsp;weeks), Elective (4&nbsp;weeks).</li>
+    </ul>
+
+    <h3>How to Use Each 30‑Minute Block</h3>
+    <ul>
+      <li>10 min: watch a lecture or read a section of the text.</li>
+      <li>10 min: work through a small set of exercises or proofs.</li>
+      <li>5 min: review Anki cards and summarise what you learned.</li>
+      <li>5 min: experiment with SageMath/Lean or write notes in your journal.</li>
+    </ul>
+
+    <h3>Weekly Cadence</h3>
+    <ul>
+      <li><strong>Mon:</strong> New lecture or reading.</li>
+      <li><strong>Tue:</strong> Solve related exercises.</li>
+      <li><strong>Wed:</strong> Review notes and update Anki deck.</li>
+      <li><strong>Thu:</strong> Interactive work (SageMath, Lean, discussion).</li>
+      <li><strong>Fri:</strong> Longer proof write‑ups or mini‑projects.</li>
+      <li><strong>Sat:</strong> Optional catch‑up or deep dive.</li>
+      <li><strong>Sun:</strong> Rest or light review.</li>
+    </ul>
+
+    <h3>Hour Budget &amp; Pacing</h3>
+    <table>
+      <tr>
+        <th>Module</th>
+        <th>Hours (≈)</th>
+        <th>Weeks</th>
+      </tr>
+      <tr>
+        <td>Proof/Logic Engine</td>
+        <td>30</td>
+        <td>1–12</td>
+      </tr>
+      <tr>
+        <td>Real Analysis I</td>
+        <td>60</td>
+        <td>13–36</td>
+      </tr>
+      <tr>
+        <td>Abstract Algebra I</td>
+        <td>60</td>
+        <td>37–60</td>
+      </tr>
+      <tr>
+        <td>Point‑Set Topology I</td>
+        <td>40</td>
+        <td>61–76</td>
+      </tr>
+      <tr>
+        <td>Formalization (Lean/Coq)</td>
+        <td>20</td>
+        <td>77–84</td>
+      </tr>
+      <tr>
+        <td>Second Pass &amp; Glue</td>
+        <td>20</td>
+        <td>85–92</td>
+      </tr>
+      <tr>
+        <td>Elective</td>
+        <td>10</td>
+        <td>93–104</td>
+      </tr>
+    </table>
+  </aside>
+
+  <!-- Calendar section with cards -->
+  <section id="calendar">
+    <h2>24‑Month Pathway</h2>
+    <div class="container">
+
+      <article>
+        <h2>Year 1</h2>
+
+        <!-- Proof/Logic Engine -->
+        <div class="card">
+          <h3>Months 1–3 (Weeks 1–12): Proof/Logic Engine</h3>
+          <ul>
+            <li>Build a solid foundation in logic: study sets, functions, relations and induction.</li>
+            <li>What to do: read chapters on propositional and predicate logic from <em>forall&nbsp;x</em> and the Open Logic Project; watch MIT 6.042J lectures on logic and induction; complete the corresponding problem sets.</li>
+            <li>Where to find: <a href="https://forallx.openlogicproject.org/" target="_blank">forall x</a>, <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/" target="_blank">MIT 6.042J</a> and the <a href="https://openlogicproject.org/" target="_blank">Open Logic Project</a>.</li>
+            <li>Use resources like <a href="https://proofwiki.org/wiki/Main_Page" target="_blank">ProofWiki</a> for example proofs and <a href="https://proofs.openlogicproject.org/" target="_blank">Metamath</a> to explore formalised proofs.</li>
+            <li>Milestones: write clean proofs using direct, contrapositive and contradiction methods; practise quantifier negations; create an Anki deck of definitions and inference rules.</li>
+          </ul>
+        </div>
+
+        <!-- Real Analysis I Part A -->
+        <div class="card">
+          <h3>Months 4–6 (Weeks 13–24): Real Analysis I (Part A)</h3>
+          <ul>
+            <li>Focus on the real number system, sequences, limits and countability.</li>
+            <li>What to do: study Chapters 1–2 of Trench’s <em>Introduction to Real Analysis</em> and the corresponding sections in Thomson–Bruckner’s <em>Elementary Real Analysis</em>; watch MIT 18.100B lectures on sequences and limits; solve problem sets.</li>
+            <li>Where to find: <a href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-real-analysis" target="_blank">Trench – Real Analysis</a>, <a href="http://localhost:8451/https://people.math.sc.edu/girardi/m5545/TBB-AllChapters-Landscape.pdf" target="_blank">Elementary Real Analysis</a>, <a href="https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2010/" target="_blank">MIT 18.100B</a>.</li>
+            <li>Use Anki to memorise definitions (limit, supremum, Cauchy sequence) and the ε–δ definition of limit; practise using SageMath or Python to generate numerical examples of convergent and divergent sequences.</li>
+            <li>Checkpoint: prove at least five ε–δ limit statements and compare your proofs to examples on ProofWiki.</li>
+          </ul>
+        </div>
+
+        <!-- Real Analysis I Part B -->
+        <div class="card">
+          <h3>Months 7–9 (Weeks 25–36): Real Analysis I (Part B)</h3>
+          <ul>
+            <li>Cover differentiation, the mean value theorem, Riemann integration and series of functions.</li>
+            <li>What to do: continue with Trench and Thomson–Bruckner, focusing on continuity, differentiability, Riemann integrals and series; work through MIT 18.100B lectures on differentiation and integration; practise problems.</li>
+            <li>Where to find: same resources as Part A plus <a href="https://www.jirka.org/ra/" target="_blank">Elementary Real Analysis by Lebl</a> for additional examples.</li>
+            <li>Milestones: prove the Fundamental Theorem of Calculus, uniform convergence criteria and tests for series; solve problems on uniform convergence and interchange of limit and integral.</li>
+            <li>Checkpoint: prepare a short write‑up on the difference between pointwise and uniform convergence and test your understanding with examples.</li>
+          </ul>
+        </div>
+
+        <!-- Abstract Algebra I Part A -->
+        <div class="card">
+          <h3>Months 10–12 (Weeks 37–48): Abstract Algebra I (Part A)</h3>
+          <ul>
+            <li>Introduce group theory: definitions, subgroups, cyclic and permutation groups, homomorphisms and cosets.</li>
+            <li>What to do: read Chapters 1–6 of Judson’s <em>Abstract Algebra</em>; watch MIT 18.701 lectures on groups; work through selected exercises.</li>
+            <li>Where to find: <a href="https://open.umn.edu/opentextbooks/textbooks/abstract-algebra-theory-and-applications" target="_blank">Judson’s Abstract Algebra</a>, <a href="https://ocw.mit.edu/courses/18-701-algebra-i-fall-2012/" target="_blank">MIT 18.701</a>, and for linear algebra preliminaries, consult Axler’s <em>Linear Algebra Done Right</em>.</li>
+            <li>Milestones: prove Lagrange’s Theorem, the classification of finite cyclic groups and Cayley’s Theorem; implement permutation groups in SageMath; create flashcards for group axioms and common examples.</li>
+            <li>Checkpoint: write an essay explaining why every group of prime order is cyclic.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article>
+        <h2>Year 2</h2>
+
+        <!-- Abstract Algebra I Part B -->
+        <div class="card">
+          <h3>Months 13–15 (Weeks 49–60): Abstract Algebra I (Part B)</h3>
+          <ul>
+            <li>Study rings, ideals, quotient rings, integral domains and fields.</li>
+            <li>What to do: continue with Judson’s text (Chapters 7–14); watch remaining MIT 18.701 lectures; practise problems on ring homomorphisms, the Chinese Remainder Theorem and polynomial factorisation.</li>
+            <li>Milestones: prove that every finite integral domain is a field; work out examples of Euclidean domains; factor polynomials over various fields using SageMath.</li>
+            <li>Checkpoint: create a summary of ring definitions and theorems; formalise a proof of the First Isomorphism Theorem in Lean or Coq.</li>
+          </ul>
+        </div>
+
+        <!-- Point-Set Topology I -->
+        <div class="card">
+          <h3>Months 16–19 (Weeks 61–76): Point‑Set Topology I</h3>
+          <ul>
+            <li>Develop point‑set topology: topologies, bases and subbases, continuous maps, product and quotient topologies, connectedness and compactness.</li>
+            <li>What to do: read selected chapters from <em>Topology Without Tears</em>; watch MIT 18.901 lectures; solve problems on open and closed sets, product spaces and compactness.</li>
+            <li>Where to find: <a href="https://www.topologywithouttears.net/" target="_blank">Topology Without Tears</a>, <a href="https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/" target="_blank">MIT 18.901</a>, and reference Munkres or Hatcher for additional exercises.</li>
+            <li>Milestones: prove the Heine–Borel theorem, understand connectedness versus path‑connectedness, and classify some familiar topologies (e.g., the subspace topology on the unit circle).</li>
+            <li>Checkpoint: create a diagram summarising relationships between different separation axioms; practise proving that continuous images of compact sets are compact.</li>
+          </ul>
+        </div>
+
+        <!-- Formalization (Lean/Coq) -->
+        <div class="card">
+          <h3>Months 20–21 (Weeks 77–84): Formalization (Lean/Coq)</h3>
+          <ul>
+            <li>Get hands‑on with interactive theorem proving.</li>
+            <li>What to do: play through the levels of the Natural Number Game to learn Lean syntax and tactics【532251854652733†L308-L313】; install Lean locally or use an online editor to formalise basic algebra and analysis theorems; work through the first volume of <em>Software Foundations</em> to learn Coq basics【562833239416415†L3-L9】.</li>
+            <li>Milestones: formalise simple theorems such as commutativity of addition on natural numbers; formalise an ε–δ proof of a limit; contribute a proof or lemma to an open repository (optional).</li>
+            <li>Checkpoint: reflect on how formalisation reinforces understanding of definitions and proof structure.</li>
+          </ul>
+        </div>
+
+        <!-- Second Pass & Glue -->
+        <div class="card">
+          <h3>Months 22–23 (Weeks 85–92): Second Pass &amp; Glue</h3>
+          <ul>
+            <li>Revisit earlier modules to strengthen weak areas and connect concepts.</li>
+            <li>What to do: skim through your notes and Anki decks; redo difficult problems; read summary sections in the texts; re‑watch key lectures.</li>
+            <li>Milestones: compile a glossary of major definitions and theorems; create a “proof portfolio” of your best write‑ups; formalise one theorem from each module in Lean or Coq.</li>
+            <li>Checkpoint: fill gaps in your knowledge by solving at least one previously skipped problem in each subject.</li>
+          </ul>
+        </div>
+
+        <!-- Elective -->
+        <div class="card">
+          <h3>Month 24 (Weeks 93–104): Choose ONE Elective</h3>
+          <ul>
+            <li><strong>Option A – Category Theory &amp; Advanced Algebra:</strong> study categories, functors, natural transformations and basic homological algebra using Riehl’s <em>Category Theory in Context</em>; deliverable: write a short exposition of the Yoneda lemma and formalise it in Lean.</li>
+            <li><strong>Option B – Algebraic Topology:</strong> delve into fundamental groups, covering spaces and homology using Hatcher’s <em>Algebraic Topology</em>【320572438596162†L115-L120】; deliverable: compute the fundamental group of the circle and present a proof.</li>
+            <li><strong>Option C – Probability &amp; Measure Theory:</strong> explore measure theory and probability (e.g., via Terence Tao’s “An Introduction to Measure Theory” or Williams’s “Probability with Martingales”); deliverable: prove the Dominated Convergence Theorem.</li>
+            <li>Use this month to synthesise your learning: choose one option, follow the recommended resources and produce a final report or formalisation.</li>
+          </ul>
+        </div>
+
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <p>Generated based on speedrun data. Start date: flexible from September 2025. Total: ~365&nbsp;hours over 2 years.</p>
+  </footer>
+</body>
+</html>
